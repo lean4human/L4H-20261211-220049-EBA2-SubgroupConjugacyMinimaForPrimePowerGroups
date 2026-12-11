@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-220049-EBA2-SubgroupConjugacyMinimaForPrimePowerGroups",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every prime $p$ and every integer $n\\ge 3$, determine the two minimum values\n$$\n\\min_{\\substack{G\\text{ finite}\\\\ |G|=p^n}} d'(G)\n\\qquad\\text{and}\\qquad\n\\min_{\\substack{G\\text{ finite}\\\\ |G|=p^n}} d^*(G).\n$$",
+          "title": "Minimum subgroup conjugacy ratios for groups of prime-power order",
+          "value": "Determine both least attained rational values at every prescribed prime-power order. The Lean target asks for their uniform exact evaluation by finite counts from multiplication tables and subgroups fixed by conjugation."
+        },
+        "zh": {
+          "statement": "对每个素数 $p$ 和每个整数 $n\\ge 3$，分别求下列两个最小值。\n$$\n\\min_{\\substack{G\\text{ 为有限群}\\\\ |G|=p^n}} d'(G)\n\\qquad\\text{和}\\qquad\n\\min_{\\substack{G\\text{ 为有限群}\\\\ |G|=p^n}} d^*(G).\n$$",
+          "title": "素数幂阶群的子群共轭比值最小值",
+          "value": "确定每个指定素数幂阶上两个比值各自达到的最小有理数值。Lean 目标要求用乘法表及共轭不变子群的有限计数统一给出精确取值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mihai-Silviu Lazorec",
+          "Marius Tărnăuceanu"
+        ],
+        "locator": "Section Four, Problem Four dot Three, second displayed question, printed page thirteen.",
+        "path": "README.md",
+        "prior_credit": "Lazorec and Tărnăuceanu posed this question jointly. They report that dihedral groups attain both minima for powers of two with exponent from three through seven.",
+        "revision": "94692cee98b53bb4ec6d35157d49ca6dd555b1a7",
+        "sha256": "c9e730f0fdda6b1cb6623355cb0aef88af000663de8dba394e839ebf66990347"
+      },
+      "state": "preparing",
+      "target_digest": "f8df958b7267baeb820a5bf6dc3d75b95a5ab2df5b6190a007b27585d952b46d"
+    }
+  }
 }
