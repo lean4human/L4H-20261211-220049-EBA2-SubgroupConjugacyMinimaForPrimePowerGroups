@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every prime $p$ and every integer $n\\ge 3$, determine the two minimum values\n$$\n\\min_{\\substack{G\\text{ finite}\\\\ |G|=p^n}} d'(G)\n\\qquad\\text{and}\\qquad\n\\min_{\\substack{G\\text{ finite}\\\\ |G|=p^n}} d^*(G).\n$$",
+      "id": "prime-power-domain",
+      "lean_fragment": "  exact ∀ p n : ℕ, Nat.Prime p → 3 ≤ n →\n    IsLeast (groupRatiosAtOrder (p ^ n)) (subgroupMinimum (p ^ n)) ∧\n    IsLeast (sectionMinimaAtOrder (p ^ n)) (sectionMinimum p n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite group $G$, let $L(G)$ be the full subgroup lattice, including the trivial subgroup and $G$ itself, and let $k'(G)$ be the number of conjugacy classes of subgroups under conjugation by elements of $G$. Define\n$$\nd'(G)=\\frac{k'(G)}{|L(G)|},",
+      "id": "subgroup-conjugacy-ratio",
+      "lean_fragment": "  let subgroupRatio := fun (G : Type) (groupG : Group G) =>\n    letI : Group G := groupG\n    let conjugates := fun H : Subgroup G =>\n      {K : Subgroup G | ∃ g : G, ∀ x : G, x ∈ K ↔ g * x * g⁻¹ ∈ H}\n    (Nat.card ↥(Set.range conjugates) : ℚ) / (Nat.card (Subgroup G) : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "d^*(G)=\\min\\{d'(H/N)\\mid H\\le G,\\ N\\trianglelefteq H\\}.\n$$\nThus the sections of $G$ in the definition of $d^*$ are all quotients of subgroups by their normal subgroups.",
+      "id": "section-conjugacy-ratio",
+      "lean_fragment": "  let sectionRatios := fun (G : Type) (groupG : Group G) =>\n    letI : Group G := groupG\n    {r : ℚ | ∃ (H : Subgroup G) (N : Subgroup H) (hN : N.Normal),\n      letI : N.Normal := hN\n      subgroupRatio (H ⧸ N) inferInstance = r}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\min_{\\substack{G\\text{ finite}\\\\ |G|=p^n}} d'(G)",
+      "id": "subgroup-ratio-minimum",
+      "lean_fragment": "    IsLeast (groupRatiosAtOrder (p ^ n)) (subgroupMinimum (p ^ n)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\min_{\\substack{G\\text{ finite}\\\\ |G|=p^n}} d^*(G).",
+      "id": "section-ratio-minimum",
+      "lean_fragment": "    IsLeast (sectionMinimaAtOrder (p ^ n)) (sectionMinimum p n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-94692cee98b53bb4ec6d35157d49ca6dd555b1a7",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition asks for two exact rational values computed from finite multiplication tables and conjugation of subgroups. For each value it requires a lower bound across the fixed order class and a group in that class attaining the bound.",
+      "credit": "Mihai-Silviu Lazorec and Marius Tărnăuceanu posed the two minima in the second displayed question of Problem Four dot Three. They report both minima for groups of order a power of two with exponent from three through seven, attained by the dihedral group of the prescribed order.",
+      "motivation": "The subgroup conjugacy ratio measures how close a finite group is to having every subgroup normal. Its minimum over sections also tests the subgroup quotients. Fixing a prime and an exponent asks how small each ratio can be among groups of that prescribed order.",
+      "statement": "For every prime $p$ and every integer $n\\ge 3$, determine the two minimum values\n$$\n\\min_{\\substack{G\\text{ finite}\\\\ |G|=p^n}} d'(G)\n\\qquad\\text{and}\\qquad\n\\min_{\\substack{G\\text{ finite}\\\\ |G|=p^n}} d^*(G).\n$$",
+      "title": "Minimum subgroup conjugacy ratios for groups of prime-power order"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题以有限乘法表和子群共轭计数给出两个精确有理数表达式。每个表达式都须成为指定阶群类上的下界，并由该群类中的某个群达到。",
+      "credit": "Mihai-Silviu Lazorec 与 Marius Tărnăuceanu 在第四点三题的第二个单列问句中共同提出这两个最小值问题。两位作者报告，当素数为二且指数从三到七时，指定阶的二面体群达到这两个最小值。",
+      "motivation": "子群共轭比值衡量有限群离所有子群都正规的情形有多远。截面比值还考察子群的各个正规商。固定素数与指数后，原题分别问这两个比值在指定群阶上能达到多小。",
+      "statement": "对每个素数 $p$ 和每个整数 $n\\ge 3$，分别求下列两个最小值。\n$$\n\\min_{\\substack{G\\text{ 为有限群}\\\\ |G|=p^n}} d'(G)\n\\qquad\\text{和}\\qquad\n\\min_{\\substack{G\\text{ 为有限群}\\\\ |G|=p^n}} d^*(G).\n$$",
+      "title": "素数幂阶群的子群共轭比值最小值"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-220049-EBA2-SubgroupConjugacyMinimaForPrimePowerGroups",
+  "review_scope": {
+    "boundary_cases": "The prime two and exponent three are included. The trivial subgroup, whole group, trivial quotient, and the whole group as its own section are included. Section enumeration starts at exponent zero and includes the given exponent.",
+    "correspondence": {
+      "conclusion": "The two IsLeast assertions each require membership of an explicit rational value and its lower bound property in the relevant set of values on the prescribed order class.",
+      "correspondence": "Finite labelings identify the fixed order groups with the eligible multiplication tables. The fixed subgroup pair count gives the subgroup conjugacy ratio on each table. The section calculation ranges over every section order and uses cyclic direct factors to realize any such group as a section of a group of the prescribed order.",
+      "definitions": "Section One counts classes of genuine subgroups under inner conjugation, divides by the size of the whole subgroup lattice, and minimizes the resulting ratio over sections. Appendix A explicitly constructs sections as quotients by normal subgroups.",
+      "hypotheses": "Every prime and every integer exponent of at least three are covered. The groups have exactly the prescribed prime power order. The lower bound on the exponent identifies the same eligible natural exponents in Lean.",
+      "reviewer": "site-review-ArmggfcW4h16WOMJksoelT71-GACJh-eUOqoHEFWtWQ",
+      "scope": "The two minima are the second displayed question only. The preceding second largest subgroup ratio question and the already established second largest section ratio are located separately in the source. The reported dihedral cases contribute prior credit.",
+      "source_statement": "Section Four, Problem Four dot Three, second displayed question on page thirteen, asks for the two minimum values on the class of groups fixed in the opening sentence of that problem."
+    },
+    "dependencies": "The target imports Mathlib and uses finite cardinality, subgroups, normal quotients, finite sums and products, rational division, and IsLeast. Source correspondence of the counting expressions uses the orbit counting lemma and basic facts about finite group orders and direct product sections.",
+    "domains": "Prime and exponent parameters are natural numbers. Carriers are finite group types of the specified order, with all subgroups and their normal quotients included. Both minima are rational.",
+    "nonvacuity": "A cyclic group inhabits each prescribed order class. Every group has itself and a trivial group as sections. Each subgroup lattice is nonempty, and each eligible carrier has positive size.",
+    "preparer": "site-publication-94692cee98b53bb4ec6d35157d49ca6dd555b1a7",
+    "reviewer": "site-review-ArmggfcW4h16WOMJksoelT71-GACJh-eUOqoHEFWtWQ",
+    "source_sha256": "c9e730f0fdda6b1cb6623355cb0aef88af000663de8dba394e839ebf66990347",
+    "target_digest": "f8df958b7267baeb820a5bf6dc3d75b95a5ab2df5b6190a007b27585d952b46d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mihai-Silviu Lazorec",
+      "Marius Tărnăuceanu"
+    ],
+    "locator": "Section Four, Problem Four dot Three, second displayed question, printed page thirteen.",
+    "path": "README.md",
+    "prior_credit": "Lazorec and Tărnăuceanu posed this question jointly. They report that dihedral groups attain both minima for powers of two with exponent from three through seven.",
+    "revision": "94692cee98b53bb4ec6d35157d49ca6dd555b1a7",
+    "sha256": "c9e730f0fdda6b1cb6623355cb0aef88af000663de8dba394e839ebf66990347"
+  },
+  "source_digest": "c9e730f0fdda6b1cb6623355cb0aef88af000663de8dba394e839ebf66990347",
+  "sources": {
+    "README.md": {
+      "sha256": "c9e730f0fdda6b1cb6623355cb0aef88af000663de8dba394e839ebf66990347"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  let subgroupRatio := fun (G : Type) (groupG : Group G) =>\n    letI : Group G := groupG\n    let conjugates := fun H : Subgroup G =>\n      {K : Subgroup G | ∃ g : G, ∀ x : G, x ∈ K ↔ g * x * g⁻¹ ∈ H}\n    (Nat.card ↥(Set.range conjugates) : ℚ) / (Nat.card (Subgroup G) : ℚ)\n  let sectionRatios := fun (G : Type) (groupG : Group G) =>\n    letI : Group G := groupG\n    {r : ℚ | ∃ (H : Subgroup G) (N : Subgroup H) (hN : N.Normal),\n      letI : N.Normal := hN\n      subgroupRatio (H ⧸ N) inferInstance = r}\n  let groupRatiosAtOrder := fun m : ℕ =>\n    {r : ℚ | ∃ (G : Type) (groupG : Group G) (_ : Finite G),\n      Nat.card G = m ∧ subgroupRatio G groupG = r}\n  let sectionMinimaAtOrder := fun m : ℕ =>\n    {r : ℚ | ∃ (G : Type) (groupG : Group G) (_ : Finite G),\n      Nat.card G = m ∧ IsLeast (sectionRatios G groupG) r}\n\n  let groupTable := fun (m : ℕ) (mul : Fin m → Fin m → Fin m) (e : Fin m) =>\n    (∀ x : Fin m, mul e x = x ∧ mul x e = x) ∧\n    (∀ x y z : Fin m, mul (mul x y) z = mul x (mul y z)) ∧\n    (∀ x : Fin m, ∃ y : Fin m, mul x y = e ∧ mul y x = e)\n  let subgroupSubsets := fun (m : ℕ) (mul : Fin m → Fin m → Fin m) (e : Fin m) =>\n    (Finset.univ : Finset (Fin m)).powerset.filter fun S =>\n      e ∈ S ∧\n      (∀ x y : Fin m, x ∈ S → y ∈ S → mul x y ∈ S) ∧\n      (∀ x : Fin m, x ∈ S → ∃ y : Fin m, y ∈ S ∧ mul x y = e ∧ mul y x = e)\n  let fixedPairs := fun (m : ℕ) (mul : Fin m → Fin m → Fin m) (e : Fin m) =>\n    (Finset.univ : Finset (Fin m)).sum fun g =>\n      ((subgroupSubsets m mul e).filter fun S =>\n        ∀ x : Fin m, x ∈ S → ∃ y : Fin m, y ∈ S ∧ mul g x = mul y g).card\n  let passesThreshold := fun (m scale numerator : ℕ) =>\n    (Finset.univ : Finset (Fin m → Fin m → Fin m)).prod fun mul =>\n      (Finset.univ : Finset (Fin m)).prod fun e =>\n        if groupTable m mul e then\n          if numerator * (m * (subgroupSubsets m mul e).card) ≤ scale * fixedPairs m mul e\n          then (1 : ℕ) else 0\n        else 1\n  let subgroupMinimum := fun m : ℕ =>\n    let scale := Nat.factorial (m * 2 ^ m)\n    let count := (Finset.range scale).sum fun k => passesThreshold m scale (k + 1)\n    (count : ℚ) / (scale : ℚ)\n  let sectionMinimum := fun (p n : ℕ) =>\n    let m := p ^ n\n    let scale := Nat.factorial (m * 2 ^ m)\n    let count := (Finset.range scale).sum fun k =>\n      (Finset.range (n + 1)).prod fun i => passesThreshold (p ^ i) scale (k + 1)\n    (count : ℚ) / (scale : ℚ)\n\n  exact ∀ p n : ℕ, Nat.Prime p → 3 ≤ n →\n    IsLeast (groupRatiosAtOrder (p ^ n)) (subgroupMinimum (p ^ n)) ∧\n    IsLeast (sectionMinimaAtOrder (p ^ n)) (sectionMinimum p n)\n",
+    "state": "preparing",
+    "target_digest": "f8df958b7267baeb820a5bf6dc3d75b95a5ab2df5b6190a007b27585d952b46d"
+  },
+  "target_id": "proposition"
+}
