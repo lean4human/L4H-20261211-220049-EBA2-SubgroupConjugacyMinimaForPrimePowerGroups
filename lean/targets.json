@@ -24,6 +24,30 @@
           "value": "确定每个指定素数幂阶上两个比值各自达到的最小有理数值。Lean 目标要求用乘法表及共轭不变子群的有限计数统一给出精确取值。"
         }
       },
+      "review": {
+        "boundary_cases": "The prime two and exponent three are included. The trivial subgroup, whole group, trivial quotient, and the whole group as its own section are included. Section enumeration starts at exponent zero and includes the given exponent.",
+        "correspondence": {
+          "conclusion": "The two IsLeast assertions each require membership of an explicit rational value and its lower bound property in the relevant set of values on the prescribed order class.",
+          "correspondence": "Finite labelings identify the fixed order groups with the eligible multiplication tables. The fixed subgroup pair count gives the subgroup conjugacy ratio on each table. The section calculation ranges over every section order and uses cyclic direct factors to realize any such group as a section of a group of the prescribed order.",
+          "definitions": "Section One counts classes of genuine subgroups under inner conjugation, divides by the size of the whole subgroup lattice, and minimizes the resulting ratio over sections. Appendix A explicitly constructs sections as quotients by normal subgroups.",
+          "hypotheses": "Every prime and every integer exponent of at least three are covered. The groups have exactly the prescribed prime power order. The lower bound on the exponent identifies the same eligible natural exponents in Lean.",
+          "reviewer": "site-review-ArmggfcW4h16WOMJksoelT71-GACJh-eUOqoHEFWtWQ",
+          "scope": "The two minima are the second displayed question only. The preceding second largest subgroup ratio question and the already established second largest section ratio are located separately in the source. The reported dihedral cases contribute prior credit.",
+          "source_statement": "Section Four, Problem Four dot Three, second displayed question on page thirteen, asks for the two minimum values on the class of groups fixed in the opening sentence of that problem."
+        },
+        "dependencies": "The target imports Mathlib and uses finite cardinality, subgroups, normal quotients, finite sums and products, rational division, and IsLeast. Source correspondence of the counting expressions uses the orbit counting lemma and basic facts about finite group orders and direct product sections.",
+        "domains": "Prime and exponent parameters are natural numbers. Carriers are finite group types of the specified order, with all subgroups and their normal quotients included. Both minima are rational.",
+        "evidence": {
+          "audit_sha256": "4a65c0d2a7e97db12729e077a0aaf20d4597889d518439a173333bc599eb4daa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1cdbdd5a46fd4efbcefbc8cde5710b2866b112ede3d8efb0286ca3aba5374678"
+        },
+        "nonvacuity": "A cyclic group inhabits each prescribed order class. Every group has itself and a trivial group as sections. Each subgroup lattice is nonempty, and each eligible carrier has positive size.",
+        "preparer": "site-publication-94692cee98b53bb4ec6d35157d49ca6dd555b1a7",
+        "reviewer": "site-review-ArmggfcW4h16WOMJksoelT71-GACJh-eUOqoHEFWtWQ",
+        "source_sha256": "c9e730f0fdda6b1cb6623355cb0aef88af000663de8dba394e839ebf66990347",
+        "target_digest": "f8df958b7267baeb820a5bf6dc3d75b95a5ab2df5b6190a007b27585d952b46d"
+      },
       "source": {
         "authors": [
           "Mihai-Silviu Lazorec",
@@ -35,7 +59,7 @@
         "revision": "94692cee98b53bb4ec6d35157d49ca6dd555b1a7",
         "sha256": "c9e730f0fdda6b1cb6623355cb0aef88af000663de8dba394e839ebf66990347"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f8df958b7267baeb820a5bf6dc3d75b95a5ab2df5b6190a007b27585d952b46d"
     }
   }
