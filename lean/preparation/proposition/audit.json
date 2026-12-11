@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain includes the prime two, the exponent three, all odd primes, and every larger exponent. The prime two restriction in the source follows the displayed minimum question as a special case.",
+      "clause": "prime-power-domain",
+      "conclusion": "The conjunction requires both extrema for each prescribed order. Its two IsLeast assertions permit a separate attaining group for each ratio.",
+      "definitions": "A finite group carries a group structure and a finiteness witness. The cardinality equation in each value set fixes its order to the given prime raised to the given exponent.",
+      "dependencies": "The parameter and order tests use natural number primality, exponentiation, order comparison, and the finite cardinality of the carrier.",
+      "hypotheses": "Primality and the nonstrict lower bound of three on the exponent are exactly the standing prime convention and the opening hypothesis of Problem Four dot Three.",
+      "nonvacuity": "The prescribed order is positive and the cyclic group of that order gives an admissible finite group. Its subgroup lattice includes the trivial subgroup and the whole group.",
+      "quantifiers": "The universal binders range over every prime and every exponent of at least three. Converting the eligible integer exponents to natural numbers preserves the range exactly.",
+      "scope_and_credit": "The prime convention is on page one and the fixed order class is set by the opening of Problem Four dot Three on page thirteen, both by Lazorec and Tărnăuceanu.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial subgroup and the whole group are both part of the lattice. In an abelian group each orbit is a singleton, so the comparison includes ratio one.",
+      "clause": "subgroup-conjugacy-ratio",
+      "conclusion": "Dividing the exact cardinality of the set of orbits by the cardinality of the whole subgroup lattice gives the rational ratio defined on page two.",
+      "definitions": "The range collects one distinct set per inner conjugacy orbit. These sets are identical precisely for subgroups in the same orbit, and their cardinality is the number of subgroup conjugacy classes.",
+      "dependencies": "The definition uses the type of subgroups, set range, natural cardinalities, and rational division. The inverse orientation of the membership relation yields the same orbit because inversion permutes conjugators.",
+      "hypotheses": "Finiteness of the underlying group ensures a finite subgroup lattice and a finite set of orbits. The use of the explicit ambient group instance fixes the meaning of inner conjugation.",
+      "nonvacuity": "The subgroup lattice always contains the trivial subgroup and has at least one conjugacy orbit. Both cardinalities are positive for the finite groups in the target.",
+      "quantifiers": "For each finite group, every subgroup is counted and its orbit is formed using all group elements as potential conjugators. The equivalence tests membership for every group element.",
+      "scope_and_credit": "The notation for the full lattice and subgroup conjugacy classes comes from page one. The authors define their ratio on page two and compute it from conjugacy classes in Appendix A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Taking the normal subgroup to be the whole chosen subgroup includes trivial sections. Taking the ambient group and its trivial normal subgroup includes a section isomorphic to the ambient group.",
+      "clause": "section-conjugacy-ratio",
+      "conclusion": "The per group IsLeast in the section value set identifies the least realized ratio among sections, which is the source definition of the section ratio.",
+      "definitions": "A section is a subgroup divided by one of its normal subgroups. Lean builds the quotient group using that normality witness and applies the subgroup conjugacy ratio to the quotient itself.",
+      "dependencies": "The Lean definition uses subgroup types, a normality instance, and a group quotient, followed by subgroupRatio. The per group minimum is asserted by IsLeast in sectionMinimaAtOrder.",
+      "hypotheses": "Normality is required inside the chosen subgroup. Finiteness is inherited from the finite ambient group by the subgroup and by its quotient.",
+      "nonvacuity": "Every finite group has a trivial section. There are finitely many subgroups and normal subgroups, so the set of realized section ratios is finite and nonempty.",
+      "quantifiers": "For each ambient group the section ratio ranges over every subgroup and every normal subgroup of that subgroup. The existential witnesses describe all realized quotient ratios.",
+      "scope_and_credit": "The authors state the minimum over sections on page two. Their quotient in Lemma Three dot Six and the section construction in Appendix A corroborate this meaning of section.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The grid starts at its first positive point and includes one. The subgroup count includes both the full carrier and the identity subgroup, so the divisor is positive for every valid table.",
+      "clause": "subgroup-ratio-minimum",
+      "conclusion": "An inequality test passes when the grid value is at most the table ratio. The count specifies a value, and IsLeast requires equality to a realized ratio and a lower bound for all such ratios.",
+      "definitions": "The fixed order value set uses the subgroup ratio. The proposed value counts the positive rational grid points that pass the inequality for every valid multiplication table, divided by the common grid denominator.",
+      "dependencies": "For valid tables, the conjugation fixed pair count divided by the carrier size is the orbit count by the orbit counting lemma. The resulting ratio denominator before cancellation is at most the carrier size times its number of subsets, so it divides the chosen factorial.",
+      "hypotheses": "Every group of the prescribed order can be given a labeling on the corresponding finite carrier. The table conditions impose a two sided identity, associativity, and two sided inverses, with no additional group restriction.",
+      "nonvacuity": "The cyclic group supplies a valid multiplication table. Finite group labelings give a finite nonempty set of ratios. The orbit counts are positive and bounded above by the subgroup counts.",
+      "quantifiers": "For every eligible prime and exponent the proposed rational value is compared with ratios of all groups of exactly the prescribed order. IsLeast also requires one of those groups to attain it.",
+      "scope_and_credit": "This is the first minimum in the second displayed question. The target selects a uniform finite counting expression for the value. The authors supply the dihedral cases stated below the question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponent zero includes the trivial section and the upper endpoint includes every group of the full order as its own section. The prime two and exponent three remain part of the ambient domain.",
+      "clause": "section-ratio-minimum",
+      "conclusion": "The lower bound for all section ratios bounds each ambient section minimum. A table attaining the least section ratio can be realized as a section of a prescribed order group, whose own minimum then attains that value.",
+      "definitions": "The target compares per group section minima. Its candidate is obtained by a single grid intersection over subgroup ratios of the group tables at every prime power section order up to the given order.",
+      "dependencies": "The same conjugation fixed pair counts are used at each section order. The factorial for the full order is divisible by every possible ratio denominator at every smaller included order. The product enforces the grid bound at every included exponent.",
+      "hypotheses": "Every section has one of these orders by the order formula for quotients and Lagrange’s theorem. Every group of such an order is a section of its product with the cyclic group of the complementary order.",
+      "nonvacuity": "There is a cyclic group at the full order, and each ambient group has at least one section. Every section order in the enumeration also has a cyclic example.",
+      "quantifiers": "The outer comparison covers every ambient group of the prescribed order. Each ambient group contributes its own least section ratio, and the final IsLeast requires an attaining ambient group and a lower bound across the whole class.",
+      "scope_and_credit": "This is the second minimum in the second displayed question. Theorem D describes the second largest section ratio, and the dihedral examples after the question address only the stated powers of two.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1cdbdd5a46fd4efbcefbc8cde5710b2866b112ede3d8efb0286ca3aba5374678",
+  "repository": "lean4human/L4H-20261211-220049-EBA2-SubgroupConjugacyMinimaForPrimePowerGroups",
+  "reviewer_operation": "site-review-ArmggfcW4h16WOMJksoelT71-GACJh-eUOqoHEFWtWQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening of Problem Four dot Three fixes the prime power order class and the exponent bound, using the finite group and prime conventions of Section One. The second displayed question requests both minimum values. The audit covers the full subgroup ratio, the minimum over all normal quotients of subgroups, and the two least attained values for every allowed order. Each explicit finite counting expression is checked against its own value set. The surrounding second largest value question and the source’s reported small powers of two are accounted for at their actual scope.",
+  "source_digest": "c9e730f0fdda6b1cb6623355cb0aef88af000663de8dba394e839ebf66990347",
+  "target_id": "proposition"
+}
